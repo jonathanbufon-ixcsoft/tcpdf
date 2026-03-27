@@ -9203,8 +9203,12 @@ class IXCTCPDF
                     }
                     $s .= ' /' . $fdk . ' ' . $fdv . '';
                 }
-                if (! IXCTCPDF_STATIC::empty_string($font['file'])) {
-                    $s .= ' /FontFile' . ($type == 'Type1' ? '' : '2') . ' ' . $this->FontFiles[$font['file']]['n'] . ' 0 R';
+                if (
+                    !IXCTCPDF_STATIC::empty_string($font['file']) &&
+                    isset($font['n']) &&
+                    isset($this->FontFiles[$font['n']])
+                ) {
+                    $s .= ' /FontFile' . ($type == 'Type1' ? '' : '2') . ' ' . $this->FontFiles[$font['n']] . ' 0 R';
                 }
                 $s .= '>>';
                 $s .= "\n" . 'endobj';
